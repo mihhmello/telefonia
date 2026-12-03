@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../providers/app_provider.dart';
+import '../../controllers/app_controller.dart';
 import '../shared/crud_actions.dart';
 
-class ContratosListPage extends StatelessWidget { // A página de listagem de contratos exibe todos os contratos ativos, permitindo ao usuário adicionar, editar ou excluir contratos, com validação de estado e tratamento de erros.
+class ContratosListPage extends StatelessWidget {
   const ContratosListPage({super.key});
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final provider = context.watch<AppController>();
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -33,7 +33,7 @@ class ContratosListPage extends StatelessWidget { // A página de listagem de co
             ],
           ),
           const SizedBox(height: 12),
-          Expanded( // A lista de contratos é exibida em um ListView, mostrando o número do contrato, cliente e plano contratado, com opções para editar ou excluir cada contrato, e tratamento de estado para desabilitar ações durante operações de salvamento.
+          Expanded(
             child: provider.contratos.isEmpty
                 ? const Center(child: Text('Nenhum registro cadastrado.'))
                 : ListView.builder(

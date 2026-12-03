@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 
-import '../../providers/app_provider.dart';
+import '../../controllers/app_controller.dart';
 import '../../models/agendamento_model.dart';
 import '../shared/account_menu.dart';
 import '../shared/person_avatar.dart';
@@ -89,7 +89,7 @@ class UserHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<AppProvider>(context);
+    final provider = Provider.of<AppController>(context);
 
     return Scaffold(
       appBar: AppBar(

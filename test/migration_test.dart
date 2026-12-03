@@ -64,6 +64,10 @@ void main() {
         final snapshot = await repo.load();
         expect(snapshot.agendamentos.single.tecnico.nome, 'Antigo');
         expect(snapshot.agendamentos.single.contrato.numeroContrato, 'CT-01');
+        expect(snapshot.agendamentos.single.contrato.cep, '');
+        expect(snapshot.agendamentos.single.contrato.numero, '');
+        expect(snapshot.agendamentos.single.contrato.bairro, '');
+        expect(snapshot.agendamentos.single.contrato.cidade, '');
         final photo = Uint8List.fromList([1, 3, 5, 7]);
         await repo.tecnicos.update(
           TecnicoModel(

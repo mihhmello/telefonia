@@ -7,16 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/tecnico_model.dart';
-import '../../providers/app_provider.dart';
+import '../../controllers/app_controller.dart';
 import '../shared/crud_actions.dart';
 
-class TecnicoFormPage extends StatefulWidget { // O formulário de técnico permite ao usuário cadastrar ou editar informações de um técnico, incluindo nome, especialidade, telefone e foto, com validação de campos e tratamento de erros.
+class TecnicoFormPage extends StatefulWidget {
   const TecnicoFormPage({super.key});
   @override
   State<TecnicoFormPage> createState() => _TecnicoFormPageState();
 }
 
-class _TecnicoFormPageState extends State<TecnicoFormPage> { // O estado do formulário de técnico gerencia os campos de entrada, validação e envio dos dados do técnico, bem como o estado de carregamento.
+class _TecnicoFormPageState extends State<TecnicoFormPage> {
   final _formKey = GlobalKey<FormState>();
   TecnicoModel? _original;
   Uint8List? _photo;
@@ -27,7 +27,7 @@ class _TecnicoFormPageState extends State<TecnicoFormPage> { // O estado do form
   final _telefone = TextEditingController();
 
   @override
-  void didChangeDependencies() { // Inicializa os campos do formulário com os dados do técnico original, se disponível, e define o estado inicial do formulário.
+  void didChangeDependencies() {
     super.didChangeDependencies();
     if (_initialized) return;
     _initialized = true;
@@ -39,17 +39,17 @@ class _TecnicoFormPageState extends State<TecnicoFormPage> { // O estado do form
   }
 
   @override
-  void dispose() { // Descartar os controladores de texto quando o widget for removido da árvore de widgets para evitar vazamentos de memória.
+  void dispose() {
     _nome.dispose();
     _especialidade.dispose();
     _telefone.dispose();
     super.dispose();
   }
 
-  Future<void> _save() async { // Salva os dados do técnico, validando os campos e chamando o método de salvamento do provider, exibindo mensagens de erro se necessário e redirecionando para a tela apropriada após o salvamento bem-sucedido.
+  Future<void> _save() async {
     if (_saving || !_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
-    final provider = context.read<AppProvider>();
+    final provider = context.read<AppController>();
     final value = TecnicoModel(
       id: _original?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       nome: _nome.text.trim(),
@@ -73,7 +73,7 @@ class _TecnicoFormPageState extends State<TecnicoFormPage> { // O estado do form
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold( // Constrói a interface do formulário de técnico, incluindo campos de entrada para nome, especialidade, telefone e foto, bem como um botão para salvar o técnico, exibindo mensagens de erro conforme necessário.
+  Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(_original == null ? 'Cadastrar Técnico' : 'Editar Técnico'),
       backgroundColor: Colors.orange,

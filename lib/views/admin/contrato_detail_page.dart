@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/contrato_model.dart';
 
-class ContratoDetailPage extends StatelessWidget { //
+class ContratoDetailPage extends StatelessWidget {
   const ContratoDetailPage({super.key});
 
   @override
@@ -10,7 +10,7 @@ class ContratoDetailPage extends StatelessWidget { //
     final contrato =
         ModalRoute.of(context)!.settings.arguments as ContratoModel;
 
-    return Scaffold( // A página de detalhes do contrato exibe informações detalhadas sobre um contrato específico, incluindo o cliente, plano contratado e endereço de instalação, com uma interface de usuário organizada e estilizada.
+    return Scaffold(
       appBar: AppBar(
         title: Text(contrato.numeroContrato),
         backgroundColor: Colors.orange,
@@ -35,6 +35,10 @@ class ContratoDetailPage extends StatelessWidget { //
                 Text('Plano Contratado: ${contrato.plano}'),
                 const SizedBox(height: 8),
                 Text('Endereço de Instalação: ${contrato.endereco}'),
+                if (contrato.numero.isNotEmpty) Text('Número: ${contrato.numero}'),
+                if (contrato.bairro.isNotEmpty) Text('Bairro: ${contrato.bairro}'),
+                if (contrato.cidade.isNotEmpty) Text('Cidade: ${contrato.cidade}'),
+                if (contrato.cep.isNotEmpty) Text('CEP: ${contrato.cep}'),
               ],
             ),
           ),

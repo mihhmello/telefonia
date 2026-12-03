@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../providers/app_provider.dart';
+import '../../controllers/app_controller.dart';
 import '../shared/crud_actions.dart';
 
-class AgendamentosListPage extends StatelessWidget {// A página de listagem de agendamentos exibe todos os agendamentos realizados, permitindo ao usuário adicionar, editar ou excluir agendamentos, com validação de estado e tratamento de erros.
+class AgendamentosListPage extends StatelessWidget {
   const AgendamentosListPage({super.key});
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final provider = context.watch<AppController>();
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(

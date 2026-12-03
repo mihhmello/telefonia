@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:telefonia_app/models/user_model.dart';
-import 'package:telefonia_app/providers/app_provider.dart';
+import 'package:telefonia_app/controllers/app_controller.dart';
 import 'package:telefonia_app/routing/app_routes.dart';
 
 import 'auth_helpers.dart';
@@ -14,7 +14,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester,
-    AppProvider provider,
+    AppController provider,
     String path,
   ) async {
     await tester.pumpWidget(
@@ -127,7 +127,7 @@ void main() {
     tester,
   ) async {
     final db = testDatabase();
-    final provider = AppProvider(
+    final provider = AppController(
       repository: TelefoniaRepository(db),
       userRepository: testUsers(db),
     );

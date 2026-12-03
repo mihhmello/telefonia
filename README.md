@@ -15,7 +15,7 @@ Não é necessário instalar um servidor de banco de dados.
 3. Entre com **usuário `admin` e senha inicial `12345678`**. A conta é gravada
    automaticamente no banco; não existe formulário público para criar o primeiro
    administrador. Altere a senha em **Meu perfil → Alterar minha senha** ou na área
-   administrativa de usuários.
+   administrativa de usuários. 
 4. Na aba **Usuários**, o administrador cria contas do grupo Administrador ou Somente
    consulta. Pode editar os dados, carregar foto, redefinir senha e exigir troca no
    próximo login. A opção de troca vem marcada ao criar novas contas.
@@ -25,12 +25,6 @@ Não é necessário instalar um servidor de banco de dados.
    foto e senha. O usuário comum não pode mudar o próprio grupo.
 
 Criado por Milena de Campos Mello - Disciplina Programação de Dispositivos Móveis
-
-Não está criando novo usuário na memória, apenas pega os usuários criados;
-Falta o usuário confirmar a visita do técnico, será implementado posteriormente para as próximas entregas, onde tambén quero fazer a integração (recurso nativo) com o usuário tirando uma foto comprovando a visita do técnico;
-Falta criar técnico e associar ao contrato;
-Falta criar agendamento e associar a um usuário;
-Comecei a implementar o que vai ser entregue posteriormente, mas ainda não está funcional
 
 Java sdk versão 19
 

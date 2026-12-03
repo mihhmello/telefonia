@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:telefonia_app/main.dart';
+import 'package:telefonia_app/app.dart';
 
 import 'auth_helpers.dart';
 
@@ -16,9 +15,7 @@ void main() {
     final database = testDatabase(path: inMemoryDatabasePath);
     final provider = (await tester.runAsync(() => loggedAdmin(database)))!;
     provider.logout();
-    await tester.pumpWidget(
-      ChangeNotifierProvider.value(value: provider, child: const MyApp()),
-    );
+    await tester.pumpWidget(MyApp(controller: provider));
     await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'admin');

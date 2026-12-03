@@ -45,6 +45,7 @@ dependencies:
   path: ^1.9.1
   image_picker: ^1.2.4
   cryptography: ^2.9.0
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

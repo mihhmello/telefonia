@@ -70,6 +70,7 @@ void main() {
     final snapshot = await repository.load();
     expect(snapshot.tecnicos.single.nome, 'Ana Souza');
     expect(snapshot.contratos.single.cliente, 'Empresa');
+      expect(snapshot.contratos.single.cep, '');
     expect(snapshot.agendamentos.single.tecnico.nome, 'Ana Souza');
     expect(snapshot.agendamentos.single.contrato.cliente, 'Empresa');
     expect(snapshot.agendamentos.single.dataHora, DateTime(2027, 2, 1, 10));
@@ -80,6 +81,26 @@ void main() {
     expect(empty.tecnicos, isEmpty);
     expect(empty.contratos, isEmpty);
     expect(empty.agendamentos, isEmpty);
+  });
+
+  test('CEP do contrato persiste na base', () async {
+    final original = contrato();
+    await repository.contratos.create(ContratoModel(
+      id: original.id,
+      numeroContrato: original.numeroContrato,
+      cliente: original.cliente,
+      plano: original.plano,
+      endereco: original.endereco,
+      cep: '01001000',
+      numero: '10',
+      bairro: 'Sé',
+      cidade: 'São Paulo - SP',
+    ));
+    final saved = (await repository.load()).contratos.single;
+    expect(saved.cep, '01001000');
+    expect(saved.numero, '10');
+    expect(saved.bairro, 'Sé');
+    expect(saved.cidade, 'São Paulo - SP');
   });
 
   test('impede exclusão de técnico/contrato referenciados', () async {

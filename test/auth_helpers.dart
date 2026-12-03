@@ -1,7 +1,7 @@
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:telefonia_app/data/app_database.dart';
 import 'package:telefonia_app/models/user_model.dart';
-import 'package:telefonia_app/providers/app_provider.dart';
+import 'package:telefonia_app/controllers/app_controller.dart';
 import 'package:telefonia_app/repositories/telefonia_repository.dart';
 import 'package:telefonia_app/repositories/user_repository.dart';
 import 'package:telefonia_app/services/password_hasher.dart';
@@ -21,9 +21,9 @@ UserRepository testUsers(AppDatabase database) => UserRepository(
   hasher: const PasswordHasher(iterations: 1000),
 );
 
-Future<AppProvider> loggedAdmin(AppDatabase database) async {
+Future<AppController> loggedAdmin(AppDatabase database) async {
   final users = testUsers(database);
-  final provider = AppProvider(
+  final provider = AppController(
     repository: TelefoniaRepository(database),
     userRepository: users,
   );

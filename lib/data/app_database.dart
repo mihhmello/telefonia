@@ -12,7 +12,7 @@ class AppDatabase {
     DatabaseFactory? factory,
     this.path,
     this.initialAdminHasher = const PasswordHasher(),
-  }) : _factory = factory ?? createDatabaseFactory(); // A factory padrão é usada se nenhuma for fornecida, permitindo a criação de bancos de dados SQLite para uso em produção ou teste.
+  }) : _factory = factory ?? createDatabaseFactory();
 
   final PasswordHasher initialAdminHasher;
   final DatabaseFactory _factory;
@@ -20,19 +20,19 @@ class AppDatabase {
   Database? _database;
   Future<Database>? _opening;
 
-  Future<Database> get database async { // Retorna a instância do banco de dados, abrindo-o se ainda não estiver aberto, garantindo que apenas uma abertura ocorra por vez.
+  Future<Database> get database async {
     if (_database != null) return _database!;
     return _opening ??= _open();
   }
 
-  Future<Database> _open() async { // Abre o banco de dados, criando ou migrando o esquema conforme necessário, e habilita as chaves estrangeiras, garantindo que a versão do banco seja compatível com a aplicação.
+  Future<Database> _open() async {
     try {
       final databasePath =
           path ?? p.join(await _factory.getDatabasesPath(), 'telefonia.db');
       _database = await _factory.openDatabase(
         databasePath,
         options: OpenDatabaseOptions(
-          version: 3,
+          version: 5,
           onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
           // Migração preserva as tabelas e registros da versão anterior.
           onUpgrade: (db, oldVersion, newVersion) async {
@@ -41,8 +41,16 @@ class AppDatabase {
               await db.execute('ALTER TABLE tecnicos ADD COLUMN foto BLOB');
             }
             if (oldVersion < 3) await _seedAdmin(db);
+            if (oldVersion < 4) {
+              await db.execute("ALTER TABLE contratos ADD COLUMN cep TEXT NOT NULL DEFAULT ''");
+            }
+            if (oldVersion < 5) {
+              await db.execute("ALTER TABLE contratos ADD COLUMN numero TEXT NOT NULL DEFAULT ''");
+              await db.execute("ALTER TABLE contratos ADD COLUMN bairro TEXT NOT NULL DEFAULT ''");
+              await db.execute("ALTER TABLE contratos ADD COLUMN cidade TEXT NOT NULL DEFAULT ''");
+            }
           },
-          onCreate: (db, version) async { // Cria o esquema do banco de dados, incluindo tabelas para usuários, técnicos, contratos e agendamentos, garantindo que as restrições de integridade referencial sejam aplicadas.
+          onCreate: (db, version) async {
             await _createUsers(db);
             await db.execute('''CREATE TABLE tecnicos (
               id TEXT PRIMARY KEY NOT NULL,
@@ -58,7 +66,11 @@ class AppDatabase {
                 CHECK(length(trim(numero_contrato)) > 0),
               cliente TEXT NOT NULL CHECK(length(trim(cliente)) > 0),
               plano TEXT NOT NULL CHECK(length(trim(plano)) > 0),
-              endereco TEXT NOT NULL CHECK(length(trim(endereco)) > 0)
+              endereco TEXT NOT NULL CHECK(length(trim(endereco)) > 0),
+              cep TEXT NOT NULL DEFAULT '',
+              numero TEXT NOT NULL DEFAULT '',
+              bairro TEXT NOT NULL DEFAULT '',
+              cidade TEXT NOT NULL DEFAULT ''
             )''');
             await db.execute('''CREATE TABLE agendamentos (
               id TEXT PRIMARY KEY NOT NULL,

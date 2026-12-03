@@ -5,7 +5,7 @@ import '../models/user_model.dart';
 import '../models/tecnico_model.dart';
 import '../models/contrato_model.dart';
 import '../models/agendamento_model.dart';
-import '../providers/app_provider.dart';
+import '../controllers/app_controller.dart';
 import '../views/login_page.dart';
 import '../views/user_form_page.dart';
 import '../views/change_password_page.dart';
@@ -31,8 +31,8 @@ class RouteGuard extends StatelessWidget {
   final RouteSettings settings;
 
   @override
-  Widget build(BuildContext context) { // O widget RouteGuard verifica o estado do usuário e redireciona para a página apropriada com base no status de autenticação, permissões e requisitos de alteração de senha, garantindo que apenas usuários autorizados acessem determinadas rotas.
-    final provider = context.watch<AppProvider>();
+  Widget build(BuildContext context) {
+    final provider = context.watch<AppController>();
     if (provider.isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -65,7 +65,7 @@ class RouteGuard extends StatelessWidget {
       );
     }
     final args = settings.arguments;
-    switch (path) { // O switch case avalia a rota solicitada e retorna o widget correspondente, garantindo que apenas usuários autorizados acessem determinadas páginas e que os argumentos fornecidos sejam do tipo esperado.
+    switch (path) {
       case '/':
       case '/admin':
       case '/user':
